@@ -51,13 +51,10 @@ Pull models one at a time. Running two `ollama pull` commands in parallel thrott
 ollama pull flint-1.1
 ollama pull qwen3.6:35b
 ollama pull mimo-v2.6:9b
-ollama pull gemma4:12b
-ollama pull qwen2.5-coder:14b
-ollama pull qwen3.5:4b
 ollama create qwen3.6:35b-64k -f ollama\Modelfile.qwen36-64k
 ```
 
-Current inventory verified via `ollama list` and `GET /api/tags`:
+Current inventory verified via `ollama list` and `GET /api/tags` (49.68 GiB total on disk):
 
 | Tag | Short Digest | Size (Bytes / Decimal) | Arch / Params | Quant | Native Ctx | Capabilities |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -65,11 +62,6 @@ Current inventory verified via `ollama list` and `GET /api/tags`:
 | `qwen3.6:35b` | `a7eb95c53bcf` | 22.62 GB | `qwen35moe` 35.5B | `Q4_K_M` | 262144 | completion, vision, tools, thinking |
 | `qwen3.6:35b-64k` | `5f9851250a34` | shares blobs | `qwen35moe` 35.5B | `Q4_K_M` | 262144 (`num_ctx 65536`) | completion, vision, tools, thinking |
 | `mimo-v2.6:9b` | `cc58eacf0e3e` | 6.55 GB | `qwen35` 9.0B | `Q4_K_M` | 262144 | completion, vision, tools, thinking |
-| `gemma4:12b` | `6114515d63c1` | 8.02 GB | `gemma4` 11.9B | `Q4_K_M` | 262144 | completion, vision, audio, tools, thinking |
-| `qwen2.5-coder:14b` | `9ec8897f747e` | 8.99 GB | `qwen2` 14.8B | `Q4_K_M` | 32768 | completion, tools, insert |
-| `qwen3.5:4b` | `d8b0f5e9760c` | 3.32 GB | `qwen35` 4.2B | `Q4_K_M` | 262144 | completion, vision, tools, thinking |
-| `gemma4-4b-abliterated:latest` | `2327a0c5ff7a` | 5.34 GB | `gemma4` 7.52B | `Q4_K_M` | 131072 | completion, tools |
-| `gemma4-26b-abliterated:latest` | `f09a947fecbf` | 14.06 GB | `gemma4` 25.2B | `IQ4_XS` | 262144 | completion, tools |
 
 `qwen3.6:35b-64k` uses `Modelfile.qwen36-64k` (`FROM qwen3.6:35b` plus `PARAMETER num_ctx 65536`), so it adds zero extra model weight storage on disk.
 

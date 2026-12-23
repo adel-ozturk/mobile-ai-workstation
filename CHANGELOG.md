@@ -4,6 +4,12 @@ All notable configuration, model, architecture, and documentation changes are re
 
 ## [Unreleased]
 
+### 2026-12-23 - Model Cleanup
+
+- Removed 5 superseded models (`qwen2.5-coder:14b`, `gemma4:12b`, `qwen3.5:4b`, `gemma4-26b-abliterated:latest`, `gemma4-4b-abliterated:latest`), freeing 37.00 GiB (down from 86.68 GiB to 49.68 GiB across the 4 kept tags).
+- Deleted leftover `SETUP_PROMPT.txt` from `C:\AI`.
+- Removed `gemma4:12b` from `opencode.json` and updated `README.md` and `docs/setup.md`.
+
 ### 2026-12-23 - Initial Laptop Setup and GitHub Sync (`v1.0`)
 
 - Installed OpenCode CLI `2.6.5` via `winget` (`Anomaly.OpenCode`) to avoid blocked `.ps1` shims.

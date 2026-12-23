@@ -85,22 +85,6 @@
             "input": ["text", "image"],
             "output": ["text"]
           }
-        },
-        "gemma4:12b": {
-          "name": "Gemma 4 12B (Vision, 32K)",
-          "limit": {
-            "context": 32768,
-            "output": 8192
-          },
-          "capabilities": {
-            "tools": true,
-            "reasoning": {
-              "supported": true,
-              "toggle": true
-            },
-            "input": ["text", "image"],
-            "output": ["text"]
-          }
         }
       }
     }
