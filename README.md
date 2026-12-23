@@ -6,7 +6,7 @@ This repo tracks my local AI coding-agent setup on a Windows 11 Lunar Lake lapto
 
 | Component | Spec |
 | :--- | :--- |
-| Laptop | Lenovo 83HM, Windows 11 Education (build 26300) |
+| Laptop | Lenovo 83HM, Windows 11 |
 | CPU | Intel Core Ultra 7 258V (8 cores, 8 threads) |
 | RAM | 31.55 GiB LPDDR5X-8533 unified memory |
 | GPU | Intel Arc 140V iGPU, driver `32.0.101.8132` (2025-09-19) |
