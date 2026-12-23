@@ -1,0 +1,35 @@
+# Secrets & local state
+.env
+*.env
+!.env.example
+service.json
+opencode.db
+id_ed25519
+id_ed25519.pub
+id_rsa
+id_rsa.pub
+
+# Certs, keys & databases
+*.crt
+*.key
+*.pem
+*.db
+*.sqlite
+*.sqlite3
+workspace/
+
+# Large weights, binaries & caches
+*.gguf
+*.safetensors
+*.onnx
+*.onnx.json
+*.bin
+*.pt
+*.pth
+*.exe
+*.dll
+models/
+.venv/
+__pycache__/
+*.pyc
+*.log

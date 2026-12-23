@@ -1,0 +1,108 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/flint-1.1:latest",
+  "compaction": {
+    "auto": true,
+    "buffer": 4096
+  },
+  "agents": {
+    "title": {
+      "disabled": true
+    }
+  },
+  "providers": {
+    "ollama": {
+      "name": "Ollama (Local)",
+      "package": "@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "timeout": false
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content"
+      },
+      "models": {
+        "flint-1.1:latest": {
+          "name": "Flint 1.1 40B-A2.5B (Best Coding Agent, 32K)",
+          "limit": {
+            "context": 32768,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            },
+            "input": ["text"],
+            "output": ["text"]
+          }
+        },
+        "qwen3.6:35b": {
+          "name": "Qwen 3.6 35B-A3B (Fastest MoE + Vision, 32K)",
+          "limit": {
+            "context": 32768,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            },
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "qwen3.6:35b-64k": {
+          "name": "Qwen 3.6 35B-A3B (Large Repo + Vision, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            },
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "mimo-v2.6:9b": {
+          "name": "MiMo V2.6 9B (Multitask / Fast Load + Vision, 32K)",
+          "limit": {
+            "context": 32768,
+            "output": 16384
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            },
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "gemma4:12b": {
+          "name": "Gemma 4 12B (Vision, 32K)",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            },
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
+  }
+}

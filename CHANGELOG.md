@@ -1,0 +1,15 @@
+# Changelog - Local AI Laptop Setup
+
+All notable configuration, model, architecture, and documentation changes are recorded here.
+
+## [Unreleased]
+
+### 2026-12-23 - Initial Laptop Setup and GitHub Sync (`v1.0`)
+
+- Installed OpenCode CLI `2.6.5` via `winget` (`Anomaly.OpenCode`) to avoid blocked `.ps1` shims.
+- Updated Ollama to `0.40.25`, enabled 24 GB Shared GPU Memory Override on the Intel Arc 140V (`24.0 GiB` total / `23.2 GiB` available via Vulkan), and set Windows 11 Power Mode to Best performance on AC and battery.
+- Configured persistent Ollama User env vars: `OLLAMA_CONTEXT_LENGTH=32768`, `OLLAMA_KEEP_ALIVE=20m`, `OLLAMA_VULKAN=1`, `OLLAMA_IGPU_ENABLE=1`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAMA_MAX_LOADED_MODELS=1`.
+- Benchmarked `flint-1.1:latest`, `qwen3.6:35b` (32K and 64K), `mimo-v2.6:9b`, and `gpt-oss:20b` on raw throughput and a 6-test multi-file OpenCode Node.js bug-fix task; removed superseded `gpt-oss:20b`.
+- Created `Modelfile.qwen36-64k` (`qwen3.6:35b-64k`) for zero-extra-disk 64K context support.
+- Configured `opencode.json` with `ollama/flint-1.1:latest` as default, disabled the parallel `title` agent, enabled `auto` compaction (`buffer: 4096`), set `reasoningField: "reasoning_content"`, and set `timeout: false`.
+- Adapted workspace rules, `update-docs` skill, `hook-doc-sync.ps1`, `audit-secrets.ps1`, `publish-github.ps1`, and `verify-truth.ps1` for this laptop's lighter Ollama + OpenCode stack and privacy scrub rules, then wrote standalone docs (`README.md`, `docs/setup.md`, `docs/vram-notes.md`, `docs/troubleshooting.md`).
