@@ -4,6 +4,13 @@ All notable configuration, model, architecture, and documentation changes are re
 
 ## [Unreleased]
 
+### 2026-12-23 - Local Whisper Setup (Dictation and File Transcription)
+
+- Installed `Handy` `0.10.3` (`cjpais.Handy`, bundles `ggml-vulkan.dll` and Vulkan Runtime `1.4.370.0`) for offline push-to-talk speech-to-text dictation.
+- Installed `FFmpeg` `9.1` (`Gyan.FFmpeg`), unpacked `whisper.cpp` `b5907` (`whisper-blas-bin-x64.zip`) into `C:\AI\whisper\Release\`, and downloaded `ggml-large-v3-turbo-q5_0.bin` (`547.45 MiB`).
+- Added `Transcribe-Audio.ps1` wrapper supporting any FFmpeg-readable audio/video file, `.txt`/`.srt` output, language selection, and clipboard copy (verified on an 8.2s spoken clip: `503 ms` load, `~6.0s` per 30s encode pass, `573.40 MB` memory).
+- Added `Transcribe-*.ps1` to workspace tracking, stop hook, and `publish-github.ps1`; updated `README.md` and `docs/setup.md`.
+
 ### 2026-12-23 - Model Cleanup
 
 - Removed 5 superseded models (`qwen2.5-coder:14b`, `gemma4:12b`, `qwen3.5:4b`, `gemma4-26b-abliterated:latest`, `gemma4-4b-abliterated:latest`), freeing 37.00 GiB (down from 86.68 GiB to 49.68 GiB across the 4 kept tags).

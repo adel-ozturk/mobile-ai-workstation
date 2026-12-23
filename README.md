@@ -1,6 +1,6 @@
 # Mobile AI Workstation
 
-This repo tracks my local AI coding-agent setup on a Windows 11 Lunar Lake laptop. I run Ollama 0.40.25 with Vulkan acceleration on the Intel Arc 140V integrated GPU and pair it with OpenCode CLI 2.6.5.
+This repo tracks my local AI coding-agent and offline speech-to-text setup on a Windows 11 Lunar Lake laptop. I run Ollama 0.40.25 with Vulkan acceleration on the Intel Arc 140V integrated GPU, OpenCode CLI 2.6.5 for coding agents, and local Whisper (`Handy` 0.10.3 + `whisper.cpp` b5907) for push-to-talk dictation and file transcription.
 
 ## Hardware
 
@@ -44,6 +44,8 @@ ollama/
   Modelfile.qwen36-64k  # 64K context alias sharing qwen3.6:35b weights
 opencode/
   opencode.json         # OpenCode v2 config pointing at 127.0.0.1:11434/v1
+scripts/
+  Transcribe-Audio.ps1  # FFmpeg + whisper.cpp file transcription wrapper
 ```
 
 ## Quick Start
@@ -59,5 +61,11 @@ opencode
 - `ollama/flint-1.1:latest` for multi-file debugging and edits (32K context, no vision).
 - `ollama/qwen3.6:35b` or `ollama/qwen3.6:35b-64k` for faster decode, 64K context, or image inputs.
 - `ollama/mimo-v2.6:9b` for fast cold starts (13.94s), vision, and leaving 11+ GiB RAM free.
+
+For offline speech-to-text, launch **Handy** from the Start Menu for system-wide push-to-talk dictation (uses `ggml-vulkan.dll` on the Arc 140V), or transcribe any audio/video file from PowerShell:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\AI\Transcribe-Audio.ps1 -InputFile "meeting.m4a" -Srt -Clipboard
+```
 
 More detail is in [docs/setup.md](docs/setup.md), [docs/vram-notes.md](docs/vram-notes.md), and [docs/troubleshooting.md](docs/troubleshooting.md).
