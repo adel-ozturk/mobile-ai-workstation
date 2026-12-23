@@ -1,6 +1,6 @@
 # Mobile AI Workstation
 
-This repo tracks my local AI coding-agent setup on a Windows 11 Lunar Lake laptop. I run Ollama 0.40.25 with Vulkan acceleration on the Intel Arc 140V integrated GPU and pair it with OpenCode CLI 2.6.5. There is no ComfyUI, Docker, Open WebUI, or standalone `llama-server` on this machine.
+This repo tracks my local AI coding-agent setup on a Windows 11 Lunar Lake laptop. I run Ollama 0.40.25 with Vulkan acceleration on the Intel Arc 140V integrated GPU and pair it with OpenCode CLI 2.6.5.
 
 ## Hardware
 
