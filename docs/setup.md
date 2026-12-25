@@ -10,7 +10,7 @@ This documents the exact state of the laptop so it can be reproduced from a clea
 | OpenCode CLI | 2.6.5 | `winget install --id Anomaly.OpenCode -e` |
 | Handy | 0.10.3 | `winget install --id cjpais.Handy -e` (bundles `ggml-vulkan.dll` + Vulkan Runtime 1.4.370.0) |
 | FFmpeg | 9.1 | `winget install --id Gyan.FFmpeg -e` |
-| whisper.cpp | b5907 | `whisper-blas-bin-x64.zip` unpacked to `C:\AI\whisper\Release\` |
+| whisper.cpp | b5907 | `whisper-blas-bin-x64.zip` unpacked to `whisper\Release\` |
 | Git | Git for Windows | `C:\Program Files\Git\cmd\git.exe` |
 | Node.js | System install | `C:\Program Files\nodejs\node.exe` |
 | Intel Arc driver | 32.0.101.8132 | Windows / Intel Graphics Software (2025-09-19) |
@@ -85,10 +85,10 @@ Key settings in `opencode.json`:
 
 For system-wide push-to-talk dictation into any window (including OpenCode), open **Handy** from the Start Menu, pick a global hotkey, and download `Whisper Large V3 Turbo` inside Handy's model selector. Handy ships with `ggml-vulkan.dll` (`40.95 MB`) so dictation runs on the Arc 140V GPU.
 
-For transcribing audio or video files (`.mp3`, `.m4a`, `.mp4`, `.wav`, `.mkv`, `.ogg`), `C:\AI\whisper\` holds `whisper.cpp` b5907 (`whisper-cli.exe` with OpenBLAS + `ggml-cpu-alderlake.dll`) and `ggml-large-v3-turbo-q5_0.bin` (`547.45 MiB`, downloaded from `ggerganov/whisper.cpp` on Hugging Face). Run `C:\AI\Transcribe-Audio.ps1`:
+For transcribing audio or video files (`.mp3`, `.m4a`, `.mp4`, `.wav`, `.mkv`, `.ogg`), `whisper\` holds `whisper.cpp` b5907 (`whisper-cli.exe` with OpenBLAS + `ggml-cpu-alderlake.dll`) and `ggml-large-v3-turbo-q5_0.bin` (`547.45 MiB`, downloaded from `ggerganov/whisper.cpp` on Hugging Face). Run `.\scripts\Transcribe-Audio.ps1`:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File C:\AI\Transcribe-Audio.ps1 -InputFile "C:\path\to\audio.m4a" -Language auto -Srt -Clipboard
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Transcribe-Audio.ps1 -InputFile "C:\path\to\audio.m4a" -Language auto -Srt -Clipboard
 ```
 
 Pass `-Language en` or `-Language de` when you know the language — it skips the extra language-detection encoder pass and cuts transcription time roughly in half (~6s per 30s audio chunk instead of ~12s).

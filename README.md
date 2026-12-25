@@ -1,5 +1,7 @@
 # Mobile AI Workstation
 
+[![CI](https://github.com/adel-ozturk/mobile-ai-workstation/actions/workflows/ci.yml/badge.svg)](https://github.com/adel-ozturk/mobile-ai-workstation/actions/workflows/ci.yml)
+
 This repo tracks my local AI coding-agent and offline speech-to-text setup on a Windows 11 Lunar Lake laptop. I run Ollama 0.40.25 with Vulkan acceleration on the Intel Arc 140V integrated GPU, OpenCode CLI 2.6.5 for coding agents, and local Whisper (`Handy` 0.10.3 + `whisper.cpp` b5907) for push-to-talk dictation and file transcription.
 
 ## Hardware
@@ -27,7 +29,7 @@ I measured these directly on this laptop on 2026-12-23 using Ollama's API (2,540
 | `qwen3.6:35b-64k` | 35.5B / ~3.0B MoE | 64K | 22 GB (42/42 layers) | - | 27.87 tok/s | - | 0.29 GiB |
 | `mimo-v2.6:9b` | 9.0B dense | 32K | 6.2 GB (100% GPU) | 202.24 tok/s | 13.77 tok/s | 6/6 pass in 209.8s | 11.39 GiB |
 
-Earlier I also tested and removed `gpt-oss:20b` (12.5 tok/s), `qwen2.5-coder:14b` (9.97 tok/s), `gemma4:12b` (17.57 tok/s), `gemma4-26b-abliterated:latest` (19.28 tok/s), `gemma4-4b-abliterated:latest`, and `qwen3.5:4b` to keep disk usage down to 49.68 GiB.
+Earlier I also tested and removed `gpt-oss:20b` (12.5 tok/s), `qwen2.5-coder:14b` (9.97 tok/s), `gemma4:12b` (17.57 tok/s), and `qwen3.5:4b` to keep disk usage down to 49.68 GiB.
 
 The trade-off with the 35B-40B MoE models is memory pressure: while `flint-1.1:latest` is loaded, Windows has almost zero free physical RAM left (0.06 GiB). I switch to `mimo-v2.6:9b` whenever I need heavy apps or browser tabs open alongside the agent.
 
@@ -65,7 +67,11 @@ opencode
 For offline speech-to-text, launch **Handy** from the Start Menu for system-wide push-to-talk dictation (uses `ggml-vulkan.dll` on the Arc 140V), or transcribe any audio/video file from PowerShell:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File C:\AI\Transcribe-Audio.ps1 -InputFile "meeting.m4a" -Srt -Clipboard
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Transcribe-Audio.ps1 -InputFile "meeting.m4a" -Srt -Clipboard
 ```
 
 More detail is in [docs/setup.md](docs/setup.md), [docs/vram-notes.md](docs/vram-notes.md), and [docs/troubleshooting.md](docs/troubleshooting.md).
+
+## License
+
+[MIT](LICENSE)

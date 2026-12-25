@@ -5,8 +5,8 @@
     Converts the input file to 16 kHz mono WAV via FFmpeg (in a temporary file), runs whisper-cli.exe,
     writes a .txt transcript (and optional .srt subtitles), and optionally copies the text to the clipboard.
 .EXAMPLE
-    .\Transcribe-Audio.ps1 -InputFile "C:\path\to\meeting.m4a"
-    .\Transcribe-Audio.ps1 -InputFile "lecture.mp4" -Language de -Srt -Clipboard
+    .\scripts\Transcribe-Audio.ps1 -InputFile "C:\path\to\meeting.m4a"
+    .\scripts\Transcribe-Audio.ps1 -InputFile "lecture.mp4" -Language de -Srt -Clipboard
 #>
 [CmdletBinding()]
 param(
@@ -18,6 +18,8 @@ param(
     [string]$OutDir = "",
 
     [string]$ModelPath = "",
+
+    [string]$WhisperCli = "",
 
     [int]$Threads = 8,
 
@@ -38,13 +40,26 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
     throw "ffmpeg not found on PATH. Install with: winget install --id Gyan.FFmpeg -e"
 }
 
-$whisperCli = Join-Path $PSScriptRoot "whisper\Release\whisper-cli.exe"
+if ([string]::IsNullOrWhiteSpace($WhisperCli)) {
+    $candidates = @(
+        (Join-Path $PSScriptRoot "..\whisper\Release\whisper-cli.exe"),
+        (Join-Path $PSScriptRoot "whisper\Release\whisper-cli.exe")
+    )
+    $WhisperCli = ($candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1)
+    if (-not $WhisperCli) { $WhisperCli = $candidates[0] }
+}
+$whisperCli = $WhisperCli
 if (-not (Test-Path -LiteralPath $whisperCli)) {
     throw "whisper-cli.exe not found at: $whisperCli"
 }
 
 if ([string]::IsNullOrWhiteSpace($ModelPath)) {
-    $ModelPath = Join-Path $PSScriptRoot "whisper\models\ggml-large-v3-turbo-q5_0.bin"
+    $modelCandidates = @(
+        (Join-Path $PSScriptRoot "..\whisper\models\ggml-large-v3-turbo-q5_0.bin"),
+        (Join-Path $PSScriptRoot "whisper\models\ggml-large-v3-turbo-q5_0.bin")
+    )
+    $ModelPath = ($modelCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1)
+    if (-not $ModelPath) { $ModelPath = $modelCandidates[0] }
 }
 if (-not (Test-Path -LiteralPath $ModelPath)) {
     throw "Whisper model not found at: $ModelPath"

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON configs
+        run: |
+          python3 -c 'import json; json.load(open("opencode/opencode.json", encoding="utf-8"))'
+
+      - name: Check PowerShell script syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("scripts/Transcribe-Audio.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            exit 1
+          }
+
+      - name: Check for forbidden files or private paths
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env|opencode\.db)$|\.(key|pem|crt|db|sqlite3?|gguf|exe|dll)$'; then
+            echo "Forbidden file tracked in git"
+            exit 1
+          fi
+          if git grep -nE 'C:\\AI\\|192\.168\.|[A-Za-z0-9_-]+\.fritz\.box' -- ':!.github/workflows/ci.yml'; then
+            echo "Hardcoded local path or private LAN reference found"
+            exit 1
+          fi
